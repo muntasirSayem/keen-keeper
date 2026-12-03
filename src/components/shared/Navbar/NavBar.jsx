@@ -18,7 +18,7 @@ function NavBar() {
             isActive ? "text-white bg-[#244D3F] px-4 py-3 rounded" : ""
           }
         >
-          <button className="flex items-center gap-1 hover:underline">
+          <button className="flex items-center gap-1 hover:underline hover:cursor-pointer">
             <i className="fa-solid fa-house"></i>
             <span>Home</span>
           </button>
@@ -30,7 +30,7 @@ function NavBar() {
             isActive ? "text-white bg-[#244D3F] px-4 py-3 rounded" : ""
           }
         >
-          <button className="flex items-center gap-1 hover:underline">
+          <button className="flex items-center gap-1 hover:underline hover:cursor-pointer">
             <i className="fa-regular fa-clock"></i>
             <span>Timeline</span>
           </button>
@@ -42,7 +42,7 @@ function NavBar() {
             isActive ? "text-white bg-[#244D3F] px-4 py-3 rounded" : ""
           }
         >
-          <button className="flex items-center gap-1 hover:underline">
+          <button className="flex items-center gap-1 hover:underline hover:cursor-pointer">
             <i className="fa-solid fa-chart-line"></i>
             <span>Stats</span>
           </button>

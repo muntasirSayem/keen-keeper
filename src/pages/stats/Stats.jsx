@@ -7,8 +7,8 @@ function Stats() {
     { name: "Video", value: 4, fill: "#37A163" },
   ];
   return (
-    <div className="my-20 max-w-278 mx-auto space-y-6">
-      <h2 className="text-[#1F2937] text-5xl font-bold">
+    <div className="my-20 max-w-278 mx-auto space-y-6 px-4">
+      <h2 className="text-[#1F2937] text-3xl md:text-5xl font-bold">
         Friendship Analytics
       </h2>
       <div className="bg-white rounded-lg p-8 space-y-6 shadow-[0_1px_6px_0_rgba(0,0,0,0.08)]">

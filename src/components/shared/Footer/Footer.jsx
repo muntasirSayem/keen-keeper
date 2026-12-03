@@ -1,6 +1,6 @@
 function Footer() {
   return (
-    <div className="bg-[#244D3F] py-20">
+    <div className="bg-[#244D3F] py-20 px-4">
       <div className="max-w-278 mx-auto">
         {/* Top Section */}
         <div className="flex flex-col items-center text-center gap-5">

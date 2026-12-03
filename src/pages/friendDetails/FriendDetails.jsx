@@ -21,12 +21,19 @@ function FriendDetails() {
   } = expectedFriend;
 
   return (
-    <div key={id} className="w-278 grid grid-cols-3 gap-6 mx-auto my-20">
+    <div
+      key={id}
+      className="max-w-278 grid grid-cols-1 md:grid-cols-3 gap-6 mx-auto my-20 px-4"
+    >
       {/* LEFT COLUMN */}
       <div className="flex flex-col gap-4">
         {/* Profile Card */}
         <div className="bg-white rounded-lg p-6 flex flex-col items-center text-center gap-3 shadow-[0_3px_6px_0_rgba(0,0,0,0.08)]">
-          <img src={picture} className="w-20 h-20" alt={name} />
+          <img
+            src={picture}
+            className="w-20 h-20 object-cover rounded-full"
+            alt={name}
+          />
 
           <div className="flex flex-col items-center gap-2">
             <h5 className="text-[#1F2937] font-semibold text-xl">{name}</h5>
@@ -81,9 +88,9 @@ function FriendDetails() {
       </div>
 
       {/* RIGHT COLUMN */}
-      <div className="col-span-2 flex flex-col gap-6">
+      <div className="col-span-1 md:col-span-2 flex flex-col gap-6">
         {/* Stats */}
-        <div className="grid grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-3 gap-6">
           <div className="bg-white rounded-lg px-4 py-8 flex flex-col items-center justify-center gap-2 text-center shadow-[0_1px_6px_0_rgba(0,0,0,0.08)]">
             <p className="text-[#244D3F] text-3xl font-semibold">
               {daysSinceContact}
@@ -128,7 +135,7 @@ function FriendDetails() {
         <div className="bg-white rounded-lg p-6 flex flex-col gap-4 shadow-[0_1px_6px_0_rgba(0,0,0,0.08)]">
           <h4 className="text-[#244D3F] font-medium text-xl">Quick Check-In</h4>
 
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid md:grid-cols-3 gap-4 md:gap-6">
             {/* Call */}
             <button className="bg-[#F8FAFC] rounded-lg border border-[#E9E9E9] py-4 flex flex-col items-center justify-center gap-2 hover:brightness-95 transition duration-200 active:scale-95 cursor-pointer">
               <img src="/Images/icon/call.png" alt="Call" />

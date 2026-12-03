@@ -1,6 +1,6 @@
 function Banner() {
   return (
-    <div className="max-w-278 flex flex-col items-center text-center mx-auto">
+    <div className="max-w-278 flex flex-col items-center text-center mx-auto px-4">
       <h1 className="text-[#1F2937] text-5xl font-bold mb-4">
         Friends to keep close in your life
       </h1>
