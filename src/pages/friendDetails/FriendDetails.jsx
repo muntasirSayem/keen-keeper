@@ -46,7 +46,7 @@ function FriendDetails() {
     };
 
     setTimeline((prev) => [...prev, newEntry]);
-    toast.success(`${type} logged successfully!`);
+    toast.success(`${type} with ${name}!`);
   };
 
   return (
