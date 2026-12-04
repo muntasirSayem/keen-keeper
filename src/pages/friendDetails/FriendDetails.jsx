@@ -7,12 +7,21 @@ function FriendDetails() {
   const { setTimeline } = useContext(TimelineContext);
 
   const { friendId } = useParams();
+  const friends = useLoaderData();
 
   // Targeted FriendDetails
-  const friends = useLoaderData();
   const expectedFriend = friends.find(
     (friend) => friend.id === Number(friendId),
   );
+
+  // Error
+  if (!expectedFriend) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p className="text-3xl md:text-5xl text-gray-500">404 NOT FOUND</p>
+      </div>
+    );
+  }
 
   const {
     id,
