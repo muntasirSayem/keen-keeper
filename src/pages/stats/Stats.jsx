@@ -1,10 +1,17 @@
 import { PieChart, Pie, Tooltip, Legend } from "recharts";
+import { TimelineContext } from "../../context/TimelineContext";
+import { useContext } from "react";
 
 function Stats() {
+  const { timeline } = useContext(TimelineContext);
+  const callCount = timeline.filter((entry) => entry.type === "Call");
+  const textCount = timeline.filter((entry) => entry.type === "Text");
+  const videoCount = timeline.filter((entry) => entry.type === "Video");
+
   const data = [
-    { name: "Text", value: 4, fill: "#7E35E1" },
-    { name: "Call", value: 4, fill: "#244D3F" },
-    { name: "Video", value: 4, fill: "#37A163" },
+    { name: "Text", value: callCount.length, fill: "#7E35E1" },
+    { name: "Call", value: textCount.length, fill: "#244D3F" },
+    { name: "Video", value: videoCount.length, fill: "#37A163" },
   ];
   return (
     <div className="my-20 max-w-278 mx-auto space-y-6 px-4">

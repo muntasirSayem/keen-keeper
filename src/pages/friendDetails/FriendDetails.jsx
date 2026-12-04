@@ -1,12 +1,19 @@
 import { useLoaderData, useParams } from "react-router";
+import { useContext } from "react";
+import { TimelineContext } from "../../context/TimelineContext";
+import { toast } from "react-toastify";
 
 function FriendDetails() {
+  const { setTimeline } = useContext(TimelineContext);
+
   const { friendId } = useParams();
 
+  // Targeted FriendDetails
   const friends = useLoaderData();
   const expectedFriend = friends.find(
     (friend) => friend.id === Number(friendId),
   );
+
   const {
     id,
     name,
@@ -19,6 +26,19 @@ function FriendDetails() {
     goal,
     next_due_date: nextDueDate,
   } = expectedFriend;
+
+  // Timeline
+  const handleCheckIn = (type) => {
+    const newEntry = {
+      id: Date.now(),
+      type,
+      name,
+      date: new Date().toISOString(),
+    };
+
+    setTimeline((prev) => [...prev, newEntry]);
+    toast.success(`${type} logged successfully!`);
+  };
 
   return (
     <div
@@ -137,19 +157,28 @@ function FriendDetails() {
 
           <div className="grid md:grid-cols-3 gap-4 md:gap-6">
             {/* Call */}
-            <button className="bg-[#F8FAFC] rounded-lg border border-[#E9E9E9] py-4 flex flex-col items-center justify-center gap-2 hover:brightness-95 transition duration-200 active:scale-95 cursor-pointer">
+            <button
+              onClick={() => handleCheckIn("Call")}
+              className="bg-[#F8FAFC] rounded-lg border border-[#E9E9E9] py-4 flex flex-col items-center justify-center gap-2 hover:brightness-95 transition duration-200 active:scale-95 cursor-pointer"
+            >
               <img src="/Images/icon/call.png" alt="Call" />
               <span className="text-[#1F2937] text-lg">Call</span>
             </button>
 
             {/* Text */}
-            <button className="bg-[#F8FAFC] rounded-lg border border-[#E9E9E9] py-4 flex flex-col items-center justify-center gap-2 hover:brightness-95 transition duration-200 active:scale-95 cursor-pointer">
+            <button
+              onClick={() => handleCheckIn("Text")}
+              className="bg-[#F8FAFC] rounded-lg border border-[#E9E9E9] py-4 flex flex-col items-center justify-center gap-2 hover:brightness-95 transition duration-200 active:scale-95 cursor-pointer"
+            >
               <img src="/Images/icon/text.png" alt="Text" />
               <span className="text-[#1F2937] text-lg">Text</span>
             </button>
 
             {/* Video */}
-            <button className="bg-[#F8FAFC] rounded-lg border border-[#E9E9E9] py-4 flex flex-col items-center justify-center gap-2 hover:brightness-95 transition duration-200 active:scale-95 cursor-pointer">
+            <button
+              onClick={() => handleCheckIn("Video")}
+              className="bg-[#F8FAFC] rounded-lg border border-[#E9E9E9] py-4 flex flex-col items-center justify-center gap-2 hover:brightness-95 transition duration-200 active:scale-95 cursor-pointer"
+            >
               <img src="/Images/icon/video.png" alt="Video" />
               <span className="text-[#1F2937] text-lg">Video</span>
             </button>
